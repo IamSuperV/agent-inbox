@@ -1,0 +1,6 @@
+android/
+ios/
+web/
+.metadata
+.dart_tool/
+build/
