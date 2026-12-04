@@ -2,13 +2,14 @@ import 'package:flutter/foundation.dart';
 
 import '../models/item.dart';
 import '../services/api_client.dart';
+import '../services/inbox_api.dart';
 
 /// Single source of truth for the UI. Every mutation goes to the backend first;
 /// the app never decides locally that something was approved or executed.
 class InboxController extends ChangeNotifier {
   InboxController(this._api);
 
-  final ApiClient _api;
+  final InboxApi _api;
 
   List<InboxItem> items = const [];
   List<LogEntry> log = const [];
