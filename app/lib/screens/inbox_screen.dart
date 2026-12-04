@@ -7,9 +7,10 @@ import 'detail_screen.dart';
 import 'log_screen.dart';
 
 class InboxScreen extends StatelessWidget {
-  const InboxScreen({super.key, required this.controller});
+  const InboxScreen({super.key, required this.controller, this.demo = false});
 
   final InboxController controller;
+  final bool demo;
 
   static const _tabs = [
     (TriageAction.act, 'Act', Icons.reply),
@@ -44,6 +45,7 @@ class InboxScreen extends StatelessWidget {
           ),
           body: Column(
             children: [
+              if (demo) const _DemoBanner(),
               if (controller.loading) const LinearProgressIndicator(),
               if (controller.error != null) _ErrorBanner(controller.error!),
               Expanded(
@@ -116,5 +118,20 @@ class _ErrorBanner extends StatelessWidget {
         color: Theme.of(context).colorScheme.errorContainer,
         padding: const EdgeInsets.all(12),
         child: Text(message),
+      );
+}
+
+class _DemoBanner extends StatelessWidget {
+  const _DemoBanner();
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: double.infinity,
+        color: Theme.of(context).colorScheme.secondaryContainer,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        child: const Text(
+          'Demo mode: sandbox inbox, runs in your browser. Tap "Triage inbox", open an email, approve. Nothing is sent anywhere.',
+          style: TextStyle(fontSize: 12),
+        ),
       );
 }
