@@ -4,6 +4,8 @@ An email agent that sorts your inbox into **act / delegate / ignore**, drafts th
 
 Flutter app, Node.js backend, no runtime dependencies on the backend, runs fully offline by default.
 
+**Live demo:** https://iamsuperv.github.io/agent-inbox/ (sandbox inbox, runs entirely in your browser, nothing is sent anywhere)
+
 ## Why I built this
 
 Most "AI email" demos are a chatbot with Gmail access. That is the easy part. The hard part is trust: when should an agent act, when should it ask, and when should it refuse? I wanted to build that part properly, so the project is mostly about guardrails, an approval step you can't skip, and evals that tell me when I broke something.
@@ -36,6 +38,7 @@ Gmail (or sandbox inbox)
 - **Risky topics get flagged** (money, legal, credentials) so I read those drafts carefully.
 - **Zero backend dependencies.** Node's built-in `http`, `fetch` and `node:test`. Fewer moving parts, nothing to audit.
 - **Provider is pluggable.** A free offline heuristic provider ships as the default so the pipeline, tests, evals and CI all run without an API key. Any OpenAI-compatible endpoint (Gemini's free tier, Ollama, Groq, OpenAI) plugs in with env vars.
+- **Hosted demo has no server.** GitHub Pages can't run Node, so the web build ships a Dart port of the offline triage rules and the same approve-first state machine (`app/lib/services/demo_api.dart`). The UI talks to either through one small interface.
 - **In-memory store.** Fine for v1. Persistence is next.
 
 ## Run it
@@ -94,7 +97,7 @@ The 4 misses are on purpose. I added them because they are real failure modes of
 backend/src/agent/       schema, guardrails, agent loop, providers
 backend/src/executor.js  the only code that causes side effects
 backend/src/gmail/       sandbox mail and real Gmail
-app/lib/                 models, API client, controller, screens (platform folders are generated, not committed)
+app/lib/                 models, API client, demo API, controller, screens (platform folders are generated, not committed)
 evals/                   labelled cases and the runner
 ```
 
