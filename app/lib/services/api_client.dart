@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../models/item.dart';
+import 'inbox_api.dart';
 
 class ApiException implements Exception {
   ApiException(this.message);
@@ -11,22 +12,28 @@ class ApiException implements Exception {
   String toString() => message;
 }
 
-class ApiClient {
+class ApiClient implements InboxApi {
   ApiClient({required this.baseUrl, http.Client? client}) : _http = client ?? http.Client();
 
   final String baseUrl;
   final http.Client _http;
 
+  @override
   Future<List<InboxItem>> runTriage() async => _items(await _send('POST', '/api/triage'));
+  @override
   Future<List<InboxItem>> fetchItems() async => _items(await _send('GET', '/api/items'));
 
+  @override
   Future<List<LogEntry>> fetchLog() async {
     final data = await _send('GET', '/api/log') as List;
     return data.map((e) => LogEntry.fromJson(e as Map<String, dynamic>)).toList();
   }
 
+  @override
   Future<void> approve(String id) => _send('POST', '/api/items/$id/approve');
+  @override
   Future<void> reject(String id) => _send('POST', '/api/items/$id/reject');
+  @override
   Future<void> editDraft(String id, String draft) =>
       _send('PATCH', '/api/items/$id/draft', body: {'draft': draft});
 
